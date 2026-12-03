@@ -1,0 +1,79 @@
+class BankAccount:
+   
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
+
+   
+    def __str__(self):
+        return f"Владелец: {self.owner}, Баланс: {self.balance} тг"
+
+   
+    def __repr__(self):
+        return f"BankAccount('{self.owner}', {self.balance})"
+
+    # Объединение балансов
+    def __add__(self, other):
+        return BankAccount(self.owner + " & " + other.owner,
+                           self.balance + other.balance)
+
+    # Снятие средств
+    def __sub__(self, amount):
+        return BankAccount(self.owner, self.balance - amount)
+
+    # Сравнение по балансу
+    def __eq__(self, other):
+        return self.balance == other.balance
+
+    # Сравнение по балансу
+    def __gt__(self, other):
+        return self.balance > other.balance
+
+    # Метод класса
+    @classmethod
+    def create_default(cls):
+        return cls("Неизвестный", 0)
+
+    # Статический метод
+    @staticmethod
+    def currency_converter(rate, dollars):
+        return rate * dollars
+
+
+# Создаем счета
+account1 = BankAccount("Айжан", 150000)
+account2 = BankAccount("Али", 100000)
+
+# __str__()
+print(account1)
+print(account2)
+print()
+
+# __repr__()
+print(repr(account1))
+print()
+
+# __add__()
+account3 = account1 + account2
+print(account3)
+print()
+
+# __sub__()
+account4 = account1 - 30000
+print(account4)
+print()
+
+# __eq__()
+print(account1 == account2)
+
+# __gt__()
+print(account1 > account2)
+print()
+
+# Метод класса
+default_account = BankAccount.create_default()
+print(default_account)
+print()
+
+# Статический метод
+print(BankAccount.currency_converter(520, 100))

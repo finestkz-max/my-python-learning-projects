@@ -1,0 +1,37 @@
+class Wallet:
+    def __init__(self, money):
+        self.money = money
+
+    # Сложение двух кошельков
+    def __add__(self, other):
+        return Wallet(self.money + other.money)
+
+    # Вычитание двух кошельков
+    def __sub__(self, other):
+        return Wallet(self.money - other.money)
+
+    # Работа оператора +=
+    def __iadd__(self, other):
+        self.money += other
+        return self
+
+    # Красивый вывод
+    def __str__(self):
+        return f"Баланс кошелька: {self.money} руб."
+
+
+# Создаем кошельки
+wallet1 = Wallet(1000)
+wallet2 = Wallet(500)
+
+# Проверяем +
+wallet3 = wallet1 + wallet2
+print(wallet3)
+
+# Проверяем -
+wallet4 = wallet1 - wallet2
+print(wallet4)
+
+# Проверяем +=
+wallet1 += 500
+print(wallet1)

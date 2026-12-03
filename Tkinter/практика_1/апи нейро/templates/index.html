@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш ГПТ — AI Ассистент</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-wrapper">
+        <section class="ai-card">
+            <header class="card-header">
+                <div class="logo-badge" aria-hidden="true">AI</div>
+                <div class="header-text">
+                    <h1>Наш ГПТ</h1>
+                    <p>Интеллектуальный помощник на базе Groq API</p>
+                </div>
+            </header>
+
+            <form class="prompt-form" action="/" method="POST" id="ai-form">
+                <div class="field-group">
+                    <label class="field-label" for="quest">Ваш вопрос</label>
+                    <textarea
+                        class="quest-input"
+                        id="quest"
+                        name="quest"
+                        placeholder="Введите запрос или задачу для нейросети..."
+                        required
+                    >{{ quest }}</textarea>
+                </div>
+
+                <div class="controls-row">
+                    <div class="field-group select-group">
+                        <label class="field-label" for="reasoning_effort">Режим рассуждения</label>
+                        <div class="select-wrapper">
+                            <select class="effort-select" id="reasoning_effort" name="reasoning_effort">
+                                <option value="low" {% if selected_effort == 'low' %}selected{% endif %}>
+                                    low — Низкий уровень рассуждения
+                                </option>
+                                <option value="medium" {% if selected_effort == 'medium' %}selected{% endif %}>
+                                    medium — Средний уровень рассуждения
+                                </option>
+                                <option value="high" {% if selected_effort == 'high' %}selected{% endif %}>
+                                    high — Высокий уровень рассуждения
+                                </option>
+                            </select>
+                            <span class="select-arrow" aria-hidden="true">▼</span>
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" type="submit" id="submit-btn">
+                        Отправить
+                    </button>
+                </div>
+            </form>
+
+            <section class="response-section" aria-live="polite">
+                <div class="response-header">
+                    <h2>Ответ нейросети</h2>
+                    {% if answer %}
+                        <span class="effort-pill">Режим: {{ selected_effort }}</span>
+                    {% endif %}
+                </div>
+
+                {% if error_message %}
+                    <div class="error-box">{{ error_message }}</div>
+                {% else %}
+                    <div class="response-box">
+                        {% if answer %}
+                            <p class="response-text">{{ answer }}</p>
+                        {% else %}
+                            <p class="response-placeholder">Здесь появится ответ нейросети после отправки запроса.</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("ai-form");
+        const submitBtn = document.getElementById("submit-btn");
+        if (form && submitBtn) {
+            form.addEventListener("submit", function () {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Думаю...";
+            });
+        }
+    </script>
+</body>
+</html>
